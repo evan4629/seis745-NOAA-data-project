@@ -1,7 +1,7 @@
 ############################################
 # INITIALIZE LAB PARAMETERS AND VARIABLES  #
 ############################################
-INFRA_DIR=/home/codespace/cole-bigdata-project/infra-ec2
+INFRA_DIR=/home/codespace/seis745-NOAA-data-project/infra-ec2
 source ${INFRA_DIR}/project-params.sh
 
 ############################################
@@ -9,10 +9,19 @@ source ${INFRA_DIR}/project-params.sh
 ############################################
 
 # Use existing or create new S3 bucket
-S3_BUCKET_NAME=`aws s3api list-buckets --query "Buckets[0].Name" --output text`
-if [ "${S3_BUCKET_NAME}" == None ]; 
+#S3_BUCKET_NAME=`aws s3api list-buckets --query "Buckets[0].Name" --output text`
+#if [ "${S3_BUCKET_NAME}" == None ]; 
+#then
+#    S3_BUCKET_NAME="s3-dle-`uuidgen`"
+#    aws s3api create-bucket --bucket ${S3_BUCKET_NAME} --no-cli-pager
+#fi
+
+# Create S3 bucket for project
+# Use the name "s3-noaa-project-`uuidgen`"
+S3_BUCKET_NAME=`aws s3api list-buckets --query "Buckets[?starts_with(Name, 's3-noaa-project-')].Name | [0]" --output text`
+if [ "${S3_BUCKET_NAME}" == None ];
 then
-    S3_BUCKET_NAME="s3-dle-`uuidgen`"
+    S3_BUCKET_NAME="s3-noaa-project-`uuidgen`"
     aws s3api create-bucket --bucket ${S3_BUCKET_NAME} --no-cli-pager
 fi
 

@@ -1,7 +1,7 @@
 ############################################
 # INITIALIZE LAB PARAMETERS AND VARIABLES  #
 ############################################
-INFRA_DIR=/home/codespace/cole-bigdata-project/infra-ec2
+INFRA_DIR=/home/codespace/seis745-NOAA-data-project/infra-ec2
 source ${INFRA_DIR}/project-params.sh
 
 ############################################

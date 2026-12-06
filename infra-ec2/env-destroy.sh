@@ -1,7 +1,7 @@
 ############################################
 # INITIALIZE LAB PARAMETERS AND VARIABLES  #
 ############################################
-INFRA_DIR=/home/codespace/cole-bigdata-project/infra-ec2
+INFRA_DIR=/home/codespace/seis745-NOAA-data-project/infra-ec2
 source ${INFRA_DIR}/project-params.sh
 
 EC2_INSTANCE_ID=`aws ec2 describe-instances --filters "Name=tag:Name,Values=${PROJECT_EC2_NAME}" "Name=instance-state-name,Values=running" --query 'Reservations[*].Instances[*].InstanceId | [0] | [0]' --output text`
@@ -11,5 +11,6 @@ EC2_INSTANCE_ID=`aws ec2 describe-instances --filters "Name=tag:Name,Values=${PR
 ############################################
 aws ec2 terminate-instances --instance-ids ${EC2_INSTANCE_ID}  --no-cli-pager
 aws ec2 delete-key-pair --key-name "${PROJECT_KEY_NAME}"  --no-cli-pager
+aws s3 rb "s3://${S3_BUCKET_NAME}" --force
 rm -f "${PROJECT_KEY_FILE}"
 aws ec2 delete-security-group --group-name ${PROJECT_EC2_NAME}-sg  --no-cli-pager
