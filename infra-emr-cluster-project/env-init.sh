@@ -7,13 +7,15 @@ source ${INFRA_DIR}/project-params.sh
 ############################################
 # USE EXISTING OR CREATE NEW S3 BUCKET     #
 ############################################
-S3_BUCKET_NAME=`aws s3api list-buckets --query "Buckets[0].Name" --output text`
-
-if [ "${S3_BUCKET_NAME}" == None ]; 
+# Create S3 bucket for project
+# Use the name "s3-noaa-project-`uuidgen`"
+S3_BUCKET_NAME=`aws s3api list-buckets --query "Buckets[?starts_with(Name, 's3-noaa-project-')].Name | [0]" --output text`
+if [ "${S3_BUCKET_NAME}" == None ];
 then
-    S3_BUCKET_NAME="s3-dle-`uuidgen`"
+    S3_BUCKET_NAME="s3-noaa-project-`uuidgen`"
     aws s3api create-bucket --bucket ${S3_BUCKET_NAME} --no-cli-pager
 fi
+
 
 CIDR_SUFFIX=
 if [ "${CLIENT_IP}" = "0.0.0.0" ]; then
